@@ -1,0 +1,143 @@
+<!--it2022134 Exarchou Athos, mark: 9.4625-->
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta charset="utf-8">
+        <title>My Book Database</title>
+        <link rel="stylesheet" type="text/css" href="style.css">
+    </head>
+
+    <body>
+        <div class="content">
+            <form id="bookForm">
+
+                <div class="group">   
+                    <label for="author">Author:</label>
+                    <input type="text" id="author" name="Author" placeholder="Herman Melville" minlength="1" maxlength="60" required>
+                </div>
+
+                <div class="group">
+                    <label for="title">Title:</label>
+                    <input type="text" id="title" name="Title" placeholder="Moby-Dick" minlength="1" maxlength="60" required>
+                </div>
+
+                <div class="group">
+                    <label for="genre">Genre:</label>
+                    <select name="Genre" id="genre" required>
+                        <option value="">Select Genre</option>
+                        <option value="Science fiction">Science fiction</option>
+                        <option value="Satire">Satire</option>
+                        <option value="Drama">Drama</option>
+                        <option value="Action and Adventure">Action and Adventure</option>
+                        <option value="Romance">Romance</option>
+                        <option value="Mystery">Mystery</option>
+                        <option value="Horror">Horror</option>
+                    </select>
+                </div>
+                
+                <div class="group">
+                    <label for="price">Price:</label>
+                    <input type="number" min="1" max="5000" step="any" id="price" name="Price" placeholder="$16.35" required>
+                </div>
+
+                <div class="group">
+                    <button id="button1" type="submit"><strong>Add Book</strong></button>
+                </div>
+            </form>
+            <br>
+            <hr>
+            <form id="searchForm">
+                <div class="group">
+                    <label for="keyword">Keyword:</label>
+                    <input type="text" id="keyword" placeholder="moby" minlength="1" maxlength="40" required>
+                    <br>
+                    <button id="button2" type="submit"><i><b>Search</b></i></button>
+                </div>
+            </form>
+        </div>
+        <form>
+            <div class="group">
+                <p id="matches1">Books that match your <i>keyword:</i></p>
+                <div class="result" id="searchResult"></div>
+            </div>
+        </form>
+
+        <script>
+            window.onload = function(event) {
+
+                const generalUrl = `http://localhost:3000/books/`;
+    
+                document.getElementById('searchForm').addEventListener('submit', async function(event) {
+                    event.preventDefault();
+                    const SearchTerm = document.getElementById('keyword').value;
+                    const SearchUrl = generalUrl + SearchTerm;
+                    const response = await fetch(SearchUrl);
+                    const results = await response.json();
+                    console.log(results);
+                    let ResultsArea = document.getElementById("searchResult");
+
+                    if (response.ok) { /* creates the table containing books */
+
+                        let out = "<table><tr><th>ID</th><th>Author</th><th>Title</th><th>Genre</th><th>Price</th></tr>";
+                            
+                        for (let result of results) { /* adds new books to the table */
+                            out += `
+                                <tr>
+                                    <td>${result.id}</td>
+                                    <td>${result.author}</td>
+                                    <td>${result.title}</td>
+                                    <td>${result.genre}</td>
+                                    <td>$${result.price}</td>
+                                </tr>
+                            `;
+                        }
+                        out += "</table>";
+                        ResultsArea.innerHTML = out;
+                    } else if (response.status === 500) { /* informs the user on the occurring error */
+                        ResultsArea.innerHTML = `<p id="matches2">There was an issue with the server, please stand by while we fix this issue...<br>If the issue persists, please contact us.</p>`;
+                    } else {
+                        ResultsArea.innerHTML = `<p id="matches3">Book not found, attempt a different <i>keyword</i>...</p>`;
+                    }
+                });
+    
+                document.getElementById('bookForm').addEventListener('submit', async function(event) {
+
+                    event.preventDefault();
+                    const author = document.getElementById('author').value;
+                    const title = document.getElementById('title').value;
+                    const genre = document.getElementById('genre').value;
+                    const price = document.getElementById('price').value;
+
+                        const book = {author, title, genre, price};
+                        const response = await fetch(generalUrl, {
+
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify(book)
+                        });
+                        const body = await response.json();
+
+                        if (response.ok) {
+
+                            alert("Book added successfully!");
+                            document.getElementById('bookForm').reset();
+                        } else {
+                            alert("An error occurred, please stand by while we fix this issue...");
+                        }
+                });
+            }
+        </script>
+        <p id="credits">
+            <b>Created by:</b> <i>it2022134, Exarchou Athos</i>
+            <br>
+            <b>Contact me:</b>
+		    <a href="https://mail.google.com/mail/u/0/#inbox?compose=GTvVlcSMVkjMDcFncJHPJclnRXxDcptLLlHXThwMLxcKrBbZBDCZTRVDXHmjwQhcdZDFWVShfwHXs" title="This takes you to mail.google.com" target=_bottom>
+			    it2022134@hua.gr
+		    </a>
+        </p>
+    </body>
+</html>

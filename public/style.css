@@ -1,0 +1,126 @@
+/*it2022134 Exarchou Athos, mark: 9.4625*/
+
+body {
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    background-color: #cccccc;
+    text-align: center;
+    padding: 5px;
+}
+#button1 {
+    border-radius: 6px;
+    color: rgb(252, 207, 170);
+    background-color: #00a2ff;
+    display: block;
+    width: 50%;
+    padding: 8px;
+    margin-left: auto;
+    margin-right: auto;
+}
+#button1:hover {
+    color: #ff8800;
+    background-color: #4fdcff;
+}
+#button2 {
+    border-radius: 6px;
+    color: rgb(252, 207, 170);
+    background-color: #00a2ff;
+    display: block;
+    width: 45%;
+    padding: 8px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 8px;
+}
+#button2:hover {
+    color: #ff8800;
+    background-color: #4fdcff;
+}
+.content {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: whitesmoke;
+    border-radius: 5px;
+    padding: 5px;
+    text-align: center;
+}
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+.group {
+    width: 90%;
+    text-align: left;
+}
+label {
+    width: 90%;
+    display: block;
+    margin-bottom: 1px;
+    text-align: left;
+}
+input {
+    display: block;
+    width: 95%;
+    margin-bottom: 10px;
+    padding: 8px;
+    background-color: lightblue;
+}
+input:focus {
+    outline-color: #0099ff;
+}
+#keyword {
+    display: block;
+    width: 95%;
+    margin-bottom: 10px;
+    padding: 8px;
+    background-color: rgb(35, 193, 255);
+}
+#keyword:focus {
+    outline-color: #006deb;
+}
+select {
+    display: block;
+    width: 32%;
+    margin-bottom: 10px;
+    padding: 8px;
+    background-color: skyblue;
+    text-align: left;
+}
+select:focus {
+    outline-color: #00d9ff;
+}
+hr {
+    display: block;
+    margin-top: 1em;
+  margin-bottom: 1em;
+  margin-left: 10%;
+  margin-right: 10%;
+  border-style: inset;
+  border-width: 1px;
+}
+#matches1, #matches2, #matches3 {
+    text-align: center;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: rgb(233, 233, 233);
+}
+th {
+    background-color: lightblue;
+    border: 2px solid rgb(0, 140, 255);
+    padding: 7px;
+    text-align: center;
+}
+td {
+    border: 2px solid rgb(86, 193, 255);
+    padding: 5px;
+    text-align: center;
+}
+#credits{
+    text-align: left;
+    font-size: small;
+    position: absolute;
+}
