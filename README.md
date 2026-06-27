@@ -1,6 +1,6 @@
 # My Book Database
 
-This project was developed for the **Web Development** course at [Harokopio University of Athens – Dept. of Informatics and Telematics](https://www.dit.hua.gr). It is a simple web application for managing a book database. It allows users to add new books and search for existing ones. The application consists of a front-end interface built with **HTML**, **CSS**, and **JavaScript**, and a back-end server powered by **Node.js** with **Express.js** and **SQLite3**.
+This project was developed for the **Web Development** course at [Harokopio University of Athens – Dept. of Informatics and Telematics](https://dit.hua.gr). It is a simple web application for managing a book database. It allows users to add new books and search for existing ones. The application consists of a front-end interface built with **HTML**, **CSS**, and **JavaScript**, and a back-end server powered by **Node.js** with **Express.js** and **SQLite3**.
 
 ## Table of Contents
 - [Features](#features)
